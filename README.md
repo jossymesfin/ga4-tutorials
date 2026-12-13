@@ -30,6 +30,27 @@ deno task start --port 8000
 
 Then, open <http://localhost:8000> in your web browser.
 
+## CI/CD and Vercel deployment
+
+The [CI/CD workflow](.github/workflows/ci-cd.yml) validates the Deno application
+on pull requests and pushes to `main`. It also:
+
+- deploys a preview to Vercel for pull requests from this repository
+- deploys to Vercel production when `main` is updated
+- supports manual production deployments with `workflow_dispatch`
+
+The Vercel project uses the Container framework and builds the root
+[Dockerfile](Dockerfile), which runs the Deno server on port 80.
+
+Configure these repository secrets before the deployment jobs run:
+
+- `VERCEL_TOKEN`: a Vercel account token
+- `VERCEL_ORG_ID`: the Vercel organization ID
+- `VERCEL_PROJECT_ID`: the Vercel project ID
+
+The organization and project IDs are available from the `.vercel/project.json`
+file created by `vercel link`.
+
 # Join our community
 
 💬 [Join](https://discord.gg/65mah7ZZsG) the official GA Discord server\

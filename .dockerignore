@@ -1,0 +1,6 @@
+.git
+.github
+.vscode
+tutorials
+package-lock.json
+*.md
